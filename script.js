@@ -87,8 +87,17 @@ const money = new Intl.NumberFormat("en-PH", {
   currency: "PHP",
 });
 
+function loadSavedCart() {
+  try {
+    return JSON.parse(localStorage.getItem("mels-order-basket") || "{}");
+  } catch {
+    localStorage.removeItem("mels-order-basket");
+    return {};
+  }
+}
+
 const state = {
-  cart: JSON.parse(localStorage.getItem("mels-order-basket") || "{}"),
+  cart: loadSavedCart(),
   search: "",
   category: "all",
   sort: "featured",
