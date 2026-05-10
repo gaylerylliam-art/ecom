@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Mel's Cakes and Pastries ecommerce storefront for cakes, pastries, cheesecakes, cupcakes, and smoothies in Bambang, Nueva Vizcaya, Philippines."
+    />
+    <title>Mel's Cakes and Pastries | Bambang, Nueva Vizcaya</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="brand" href="#" aria-label="Mel's Cakes and Pastries home">
+          <img src="Images/Mels Logo.jpg" alt="" />
+          <span>Mel's Cakes and Pastries</span>
+        </a>
+        <div class="nav-actions">
+          <a href="#menu">Menu</a>
+          <a href="#custom">Custom Cakes</a>
+          <a href="#contact">Contact</a>
+          <button class="cart-button" id="cartButton" type="button" aria-label="Open order basket">
+            Basket <strong id="cartCount">0</strong>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Bambang, Nueva Vizcaya</p>
+          <h1>Fresh cakes and pastries for birthdays, celebrations, and everyday cravings.</h1>
+          <p>
+            Browse Mel's Cakes and Pastries favorites, add items to your basket, and send an
+            order inquiry for pickup or local arrangement.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#menu">Shop the menu</a>
+            <a class="button secondary" href="tel:+639175963809">Call 0917 596 3809</a>
+          </div>
+        </div>
+        <div class="hero-showcase" aria-label="Mel's Cakes and Pastries product photos">
+          <img class="hero-main" src="Images/Blueberry Cheesecake.png" alt="Blueberry cheesecake with fresh strawberries" />
+          <div class="hero-stack">
+            <img src="Images/Kiwi Cupcakes.jpg" alt="Kiwi cupcakes" />
+            <img src="Images/Strawberry Tartlets.png" alt="Strawberry tartlets" />
+          </div>
+        </div>
+      </section>
+
+      <section class="store-strip" aria-label="Store details">
+        <span>Made to order</span>
+        <span>Bambang, Nueva Vizcaya</span>
+        <span>Call or text: 0917 596 3809</span>
+      </section>
+
+      <section class="toolbar" id="menu" aria-label="Menu controls">
+        <div>
+          <p class="eyebrow">Online Menu</p>
+          <h2>Cakes, pastries, and drinks</h2>
+        </div>
+        <div class="controls">
+          <label class="field">
+            <span>Search</span>
+            <input id="searchInput" type="search" placeholder="Search menu" />
+          </label>
+          <label class="field">
+            <span>Category</span>
+            <select id="categoryFilter">
+              <option value="all">All categories</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Sort</span>
+            <select id="sortFilter">
+              <option value="featured">Featured</option>
+              <option value="price-low">Price: low to high</option>
+              <option value="price-high">Price: high to low</option>
+              <option value="rating">Most popular</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="product-grid" id="productGrid" aria-live="polite"></section>
+
+      <section class="custom-section" id="custom">
+        <div>
+          <p class="eyebrow">Custom Orders</p>
+          <h2>Celebration cakes made for your theme</h2>
+          <p>
+            For birthdays, themed cakes, and cupcake sets, send your preferred date, design,
+            size, flavor, and message. Final pricing is confirmed after design details.
+          </p>
+        </div>
+        <img src="Images/Birthday cake ith matching capcakes.png" alt="Birthday cake with matching cupcakes" />
+      </section>
+
+      <section class="contact" id="contact" aria-label="Contact information">
+        <img src="Images/Mels Cakes and Pastries Logo.png" alt="Mel's Cakes and Pastries logo" />
+        <div>
+          <p class="eyebrow">Order Direct</p>
+          <h2>Mel's Cakes and Pastries</h2>
+          <p>Bambang, Nueva Vizcaya, Philippines</p>
+          <p>Phone: <a href="tel:+639175963809">+63 917 596 3809</a></p>
+          <p>Email: <a href="mailto:jomelviilyn@yahoo.com">jomelviilyn@yahoo.com</a></p>
+        </div>
+      </section>
+    </main>
+
+    <aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Order basket">
+      <div class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+        <div class="cart-header">
+          <h2 id="cartTitle">Order basket</h2>
+          <button class="close-button" id="closeCartButton" type="button" aria-label="Close basket">
+            &times;
+          </button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer">
+          <div class="summary-line">
+            <span>Estimated subtotal</span>
+            <strong id="cartSubtotal">₱0.00</strong>
+          </div>
+          <div class="summary-line muted">
+            <span>Pickup / delivery</span>
+            <span id="shippingCost">Confirm with shop</span>
+          </div>
+          <div class="summary-line total">
+            <span>Estimated total</span>
+            <strong id="cartTotal">₱0.00</strong>
+          </div>
+          <form class="checkout-form" name="order-inquiry" method="POST" data-netlify="true">
+            <input type="hidden" name="form-name" value="order-inquiry" />
+            <input type="hidden" name="order_items" id="orderItemsField" value="" />
+            <label>
+              Your name
+              <input name="name" type="text" placeholder="Full name" required />
+            </label>
+            <label>
+              Contact number
+              <input name="phone" type="tel" placeholder="09XX XXX XXXX" required />
+            </label>
+            <label>
+              Preferred date
+              <input name="date" type="date" required />
+            </label>
+            <label>
+              Notes
+              <textarea name="notes" placeholder="Flavor, size, dedication, pickup time, or delivery details"></textarea>
+            </label>
+            <button class="button primary full" type="submit">Send order inquiry</button>
+          </form>
+        </div>
+      </div>
+    </aside>
+
+    <script src="script.js"></script>
+  </body>
+</html>
